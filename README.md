@@ -575,19 +575,19 @@ A production implementation also needs transactional acknowledgement, locking, d
 
 **Answer:**
 
-I would follow a Clean Architecture or layered architecture approach, where the local database acts as the primary source of truth.
+I would follow a Clean Architecture or layered architecture approach with MVVM, where the local database acts as the primary source of truth.
 
-The architecture remains conceptually the same across Android, iOS and Flutter. Only the platform-specific implementation changes.
+The architecture remains conceptually the same across Android, iOS, and Flutter. Only the platform-specific implementation changes.
 
 For Android, I would use Jetpack Compose, ViewModel with StateFlow, Room with SQLite, Retrofit or OkHttp, and WorkManager.
 
-For iOS, I would use SwiftUI, an appropriate observable state-management approach, Core Data or SQLite, URLSession and BGTaskScheduler.
+For iOS, I would use SwiftUI, an appropriate observable state-management approach, Core Data or SQLite, URLSession, and BGTaskScheduler.
 
-For Flutter, I would use Flutter Widgets, GetX or Riverpod, Drift with SQLite, Dio, GoRouter and the Workmanager plugin.
+For Flutter, I would use Flutter Widgets, GetX or Riverpod, Drift with SQLite, Dio, GoRouter, and the Workmanager plugin.
 
-The flow starts when the application opens. Instead of waiting for an API response, I load the existing data from the local database and display it immediately.
+When the application opens, I load existing data from the local database and display it immediately instead of waiting for an API response.
 
-Whenever the user creates, updates or deletes something, I first save the change locally. I use the Transactional Outbox Pattern to save the business record and its synchronization event within the same database transaction.
+Whenever the user creates, updates, or deletes something, I first save the change locally. I use the Transactional Outbox Pattern to save the business record and its synchronization event within the same database transaction.
 
 The UI observes local database changes, so it updates immediately, even without internet.
 
@@ -603,12 +603,17 @@ For multi-device updates, I implement version-based or domain-specific conflict 
 
 Security is also important. I encrypt sensitive local database information using an appropriate database encryption solution, securely manage encryption keys through Android Keystore or iOS Keychain, and use HTTPS for API communication.
 
-I also handle limited storage, disk-full errors, low battery, pagination, caching and delta synchronization to maintain performance.
+I also handle limited storage, disk-full errors, low battery, pagination, caching, and delta synchronization to maintain performance.
 
-Finally, I keep the architecture modular by separating UI, domain, repository, database, API and synchronization responsibilities. This makes it easier to test each component independently and maintain the application as it grows.
+Finally, I keep the architecture modular by separating UI, domain, repository, database, API, and synchronization responsibilities. This makes it easier to test each component independently and maintain the application as it grows.
 
-**My main objective is to ensure that users can continue working without internet, their changes are never silently lost, and the application eventually synchronizes local and remote data reliably and securely.**
+*My main objective* is to ensure that users can continue working without internet, their changes are never silently lost, and the application eventually synchronizes local and remote data reliably and securely.
 
+## Key Takeaway
+
+Local First → Save Locally → Update UI → Queue Operation → Sync Later → Resolve Conflicts → Confirm Synchronization
+
+The most important principle is that the application should remain usable without internet connectivity, and synchronization should happen independently without compromising local data reliability.
 ---
 
 ## 16. Quick Interview Revision
