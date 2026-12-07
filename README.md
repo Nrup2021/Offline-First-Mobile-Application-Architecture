@@ -8,8 +8,11 @@ The objective is simple:
 **The application should remain usable without internet, save user changes locally, and synchronize with the backend whenever possible without losing or duplicating data.**
 
 
-<img width="1312" height="1199" alt="Offline-First Mobile App Guide" src="https://github.com/user-attachments/assets/65dfb3a4-9dd2-448a-bc4c-e45164583a39" />
+# Offline-First Mobile Architecture
 
+| Offline-First Mobile App Guide | Offline-First MVVM Architecture |
+|:---:|:---:|
+| <img width="600" alt="Offline-First Mobile App Guide" src="https://github.com/user-attachments/assets/65dfb3a4-9dd2-448a-bc4c-e45164583a39" /> | <img width="600" alt="Offline-First MVVM Architecture Infographic" src="https://github.com/user-attachments/assets/2941c067-eaad-4ffd-be3b-5e2868d2b85b" /> |
 
 ---
 
