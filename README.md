@@ -7,6 +7,10 @@ The objective is simple:
 
 **The application should remain usable without internet, save user changes locally, and synchronize with the backend whenever possible without losing or duplicating data.**
 
+
+<img width="1312" height="1199" alt="Offline-First Mobile App Guide" src="https://github.com/user-attachments/assets/65dfb3a4-9dd2-448a-bc4c-e45164583a39" />
+
+
 ---
 
 ## 1. Real-World Scenario
